@@ -616,6 +616,44 @@ const shiftTeams = {
 
 };
 
+// שיבוץ עובדים החל מ-26.12.2026 (כולל), ללא שינוי במחזור המשמרות.
+const shiftTeamsFrom20261226 = {
+
+  1: [
+    "איתן",
+    "אבנר",
+    "סייפן"
+  ],
+
+  2: [
+    "כהן",
+    "אלירן",
+    "מתן"
+  ],
+
+  3: [
+    "טסיני",
+    "איתי",
+    "קורן"
+  ],
+
+  4: [
+    "יתיר",
+    "אריה",
+    "גל"
+  ]
+
+};
+
+function getWorkersForTeam(date, teamId) {
+  const teams = date.getTime() >= Date.UTC(2026, 11, 26)
+    ? shiftTeamsFrom20261226
+    : shiftTeams;
+
+  return teams[teamId];
+}
+
+
 
 
 /* =====================================================
@@ -1157,9 +1195,7 @@ function openDay(
 
     const workers =
 
-      shiftTeams[
-        teamId
-      ];
+      getWorkersForTeam(date, teamId);
 
 
     const mine =
